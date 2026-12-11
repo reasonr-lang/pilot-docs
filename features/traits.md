@@ -12,6 +12,7 @@ trait Archivable<Who>
 
   ## Stop offering it for new records
   @title("Archive")
+  @mcp("Archives the record: old records keep pointing at it, new ones are no longer offered it. Restore undoes it.")
   command(Who, admin) Archive()
     if ![id]
       notFound()
@@ -23,6 +24,7 @@ trait Archivable<Who>
 
   ## Offer it again
   @title("Restore")
+  @mcp("Restores an archived record, so new records are offered it again.")
   command(Who, admin) Restore()
     if ![id]
       notFound()

@@ -13,8 +13,8 @@ A taxi company's staff are not one role: an operator books rides, a dispatcher m
 actor Employee
   id uuid
   name string
-  @personal email string?
-  @personal phone string?
+  @sensitive email string?
+  @sensitive phone string?
   base Base.Id?
   status EmployeeStatus
   joinedAt timestamp?

@@ -56,7 +56,7 @@ A row per ride with data of three contexts: the route and the rider from Booking
 
 [`rides.rr`](https://github.com/tycheg/pilot-model/blob/v0.7.3/src/contexts/Reporting/model/rides.rr#L142-L163):
 
-```rr from=pilot-model:src/contexts/Reporting/model/rides.rr#L142
+```rr from=pilot-model:src/contexts/Reporting/model/rides.rr#L143
 ## The ride's row of the report, written whole
 command report()
   RideReport(
@@ -83,7 +83,7 @@ command report()
 
 [`rides.rr`](https://github.com/tycheg/pilot-model/blob/v0.7.3/src/contexts/Reporting/model/rides.rr#L216-L240):
 
-```rr from=pilot-model:src/contexts/Reporting/model/rides.rr#L216
+```rr from=pilot-model:src/contexts/Reporting/model/rides.rr#L217
 projection RideReport
   id RideLine.Id
   bookedAt timestamp

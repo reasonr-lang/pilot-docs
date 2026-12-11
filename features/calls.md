@@ -51,7 +51,7 @@ external(pbx) Pbx
 
 The PBX parks a call to a line and reports each channel's events as commands of the role `pbx` (`Channel.Parked`, `Answered`, `Dtmf`, `HungUp`); the model answers with requests: answer, play prompts, ring an agent, transfer into a conference. Nothing in the model knows FreeSWITCH: the integration service maps each request to its event-socket command.
 
-**A phone is personal data:** `@personal phone string?` on the call, and on the `dial` request, so the number is encrypted at rest and a forgotten rider's number is not dialed.
+**A phone is sensitive data:** `@sensitive phone string?` on the call, and on the `dial` request, so the number is encrypted at rest and a forgotten rider's number is not dialed.
 
 ## The tests
 

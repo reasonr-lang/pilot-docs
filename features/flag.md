@@ -17,7 +17,7 @@ In `Job.unitAt` (see [geometry](geometry.md)), one condition reads it:
 
 [`job.rr`](https://github.com/tycheg/pilot-model/blob/v0.7.3/src/contexts/Dispatch/model/job.rr#L421-L423):
 
-```rr from=pilot-model:src/contexts/Dispatch/model/job.rr#L421
+```rr from=pilot-model:src/contexts/Dispatch/model/job.rr#L428
 if autoArrival
   if status == JobStatus.confirmed && toPickup <= 0.1
     arrived()

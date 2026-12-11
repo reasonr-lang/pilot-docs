@@ -6,7 +6,7 @@ The office tells the drivers of some bases something: a road closed, a new rule.
 
 [`announcement.rr`](https://github.com/tycheg/pilot-model/blob/v0.7.3/src/contexts/Messaging/model/announcement.rr#L63-L90):
 
-```rr from=pilot-model:src/contexts/Messaging/model/announcement.rr#L63
+```rr from=pilot-model:src/contexts/Messaging/model/announcement.rr#L64
 command(Staff, admin) Publish(heading string, body string, forBases set<Base.Id>?, onlyPush bool?)
   prepare
     let names BaseNames = Base.namesOf(baseIds: forBases ?? [])
@@ -42,7 +42,7 @@ command(Staff, admin) Publish(heading string, body string, forBases set<Base.Id>
 
 [`announcement.rr`](https://github.com/tycheg/pilot-model/blob/v0.7.3/src/contexts/Messaging/model/announcement.rr#L108-L110):
 
-```rr from=pilot-model:src/contexts/Messaging/model/announcement.rr#L108
+```rr from=pilot-model:src/contexts/Messaging/model/announcement.rr#L111
 command fanoutProgress(fanoutId Fanout.Id, done int, failed int)
   if fanoutId == deliveryRun
     progressed(count: done)

@@ -8,7 +8,7 @@ Dispatch needs two things the language does not have: which hexagonal cell of th
 
 [`unit.rr`](https://github.com/tycheg/pilot-model/blob/v0.7.3/src/contexts/Dispatch/model/unit.rr#L189-L197):
 
-```rr from=pilot-model:src/contexts/Dispatch/model/unit.rr#L189
+```rr from=pilot-model:src/contexts/Dispatch/model/unit.rr#L192
 command(self) Locate(atLat float, atLon float)
   if atLat < -90.0 || atLat > 90.0 || atLon < -180.0 || atLon > 180.0
     badPosition()
@@ -28,7 +28,7 @@ command(self) Locate(atLat float, atLon float)
 
 [`job.rr`](https://github.com/tycheg/pilot-model/blob/v0.7.3/src/contexts/Dispatch/model/job.rr#L417-L430):
 
-```rr from=pilot-model:src/contexts/Dispatch/model/job.rr#L417
+```rr from=pilot-model:src/contexts/Dispatch/model/job.rr#L424
 command unitAt(atLat float, atLon float)
   let toPickup = Earth.distanceKm(lat1: atLat, lon1: atLon, lat2: pickupLat, lon2: pickupLon)
   if status == JobStatus.confirmed && !approached && toPickup <= 1.0

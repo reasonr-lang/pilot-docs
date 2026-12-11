@@ -16,7 +16,7 @@ on Auth.User.forgotten
 
 [`rider.rr`](https://github.com/tycheg/pilot-model/blob/v0.7.3/src/contexts/Riders/model/rider.rr#L127-L131):
 
-```rr from=pilot-model:src/contexts/Riders/model/rider.rr#L127
+```rr from=pilot-model:src/contexts/Riders/model/rider.rr#L129
 ## The person deleted the account (Auth): the phone is forgotten here,
 ## in the rider's record and its history; the rides keep their facts
 command forgetRider()
@@ -25,12 +25,12 @@ command forgetRider()
 ```
 
 - **`forget(id)`** destroys the rider's key: the phone in the rider's record, in its events and in every row that held it reads as `none` at once, and the phone is free for a new account.
-- **Messaging** reacts the same way to forget the rider's devices; **Booking's rides** keep their non-personal facts.
+- **Messaging** reacts the same way to forget the rider's devices; **Booking's rides** keep their facts that are not sensitive.
 - **`?.`**: a user who never signed up as a rider has nothing to forget here.
 
 ## Why this way
 
-Crypto-shredding reaches the backups and the event store, which erasing rows never does. The model only marks whose data is what (`@personal`), and `reasonr pii` shows every place a rider's data goes, so nothing is missed when a context is added.
+Crypto-shredding reaches the backups and the event store, which erasing rows never does. The model only marks whose data is what (`@sensitive`), and `reasonr sensitive` shows every place a rider's data goes, so nothing is missed when a context is added.
 
 ## The tests
 

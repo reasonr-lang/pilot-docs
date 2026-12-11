@@ -26,7 +26,7 @@ Business accounts book work rides in the business portal, and the larger ones fr
 
 [`request.rr`](https://github.com/tycheg/pilot-model/blob/v0.7.3/src/contexts/Booking/model/request.rr#L124-L130):
 
-```rr from=pilot-model:src/contexts/Booking/model/request.rr#L124
+```rr from=pilot-model:src/contexts/Booking/model/request.rr#L126
 command(Member) RequestForWork(
   pickupAddress string,
   dropoffAddress string,

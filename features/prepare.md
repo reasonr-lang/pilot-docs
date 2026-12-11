@@ -6,7 +6,7 @@ A booking needs data from four other places: the addresses' points (Geo's geocod
 
 [`request.rr`](https://github.com/tycheg/pilot-model/blob/v0.7.3/src/contexts/Booking/model/request.rr#L124-L179):
 
-```rr from=pilot-model:src/contexts/Booking/model/request.rr#L124
+```rr from=pilot-model:src/contexts/Booking/model/request.rr#L126
 command(Member) RequestForWork(
   pickupAddress string,
   dropoffAddress string,

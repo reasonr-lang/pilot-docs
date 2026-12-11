@@ -25,7 +25,7 @@ external(matching) Matching
 
 [`unit.rr`](https://github.com/tycheg/pilot-model/blob/v0.7.3/src/contexts/Dispatch/model/unit.rr#L395-L400):
 
-```rr from=pilot-model:src/contexts/Dispatch/model/unit.rr#L395
+```rr from=pilot-model:src/contexts/Dispatch/model/unit.rr#L402
 query(matching) Candidates(around H3.Cell, rings int, inClass string) list<Candidate>
   return [Unit]
     .where(locatedAt >= now - 5m)
