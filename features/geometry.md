@@ -20,7 +20,7 @@ command(self) Locate(atLat float, atLon float)
   [job]?.unitAt(atLat: atLat, atLon: atLon)
 ```
 
-- `H3.cell(…, res: 9)` puts the unit in a cell about 300 meters across; the field `cell H3.Cell?` is an index key, so "the units around a pickup" is `.filter(cell: H3.ring(origin: around, k: rings))`, an ordinary `in` over an index.
+- `H3.cell(…, res: 9)` puts the unit in a cell about 300 meters across; the field `cell H3.Cell?` is an index key, so "the units around a pickup" is `.where(cell in H3.ring(origin: around, k: rings))`, an ordinary `in` over an index.
 - `Earth.bearing` turns the car on the rider's map; `Earth.distanceKm` ignores a jitter under ten meters.
 - **`[job]?.unitAt(…)`** tells the unit's job where the car is, only if it has one.
 
