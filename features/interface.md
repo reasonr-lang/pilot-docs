@@ -11,7 +11,7 @@
 
 ## An app
 
-[`app.rr`](https://github.com/tycheg/pilot-model/blob/v0.7.3/src/apps/Rider/app.rr#L6-L18):
+[`app.rr`](https://github.com/tycheg/pilot-model/blob/v0.7.4/src/apps/Rider/app.rr#L6-L18):
 
 ```rr from=pilot-model:src/apps/Rider/app.rr#L6
 @title("Fareline") @language(en) @platforms(web)
@@ -35,7 +35,7 @@ app(Auth.User, Riders.Rider) Rider
 
 The rider app is a map with a sheet, as riders know from the big ride apps. That is not a table or a form, so Booking declares its own primitives, and pilot-ui implements them:
 
-[`ride.rr`](https://github.com/tycheg/pilot-model/blob/v0.7.3/src/contexts/Booking/primitives/ride.rr#L9-L11):
+[`ride.rr`](https://github.com/tycheg/pilot-model/blob/v0.7.4/src/contexts/Booking/primitives/ride.rr#L9-L11):
 
 ```rr from=pilot-model:src/contexts/Booking/primitives/ride.rr#L9
 primitive RideMap(live bool = false)
