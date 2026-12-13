@@ -4,7 +4,7 @@
 
 The office tells the drivers of some bases something: a road closed, a new rule. Each driver must get it in their feed, in the app if on duty, as a push if not. That is one decision about many records, and a command changes one. So the announcement **fans out**:
 
-[`announcement.rr`](https://github.com/tycheg/pilot-model/blob/v0.7.4/src/contexts/Messaging/model/announcement.rr#L63-L90):
+[`announcement.rr`](https://github.com/tycheg/pilot-model/blob/v0.7.5/src/contexts/Messaging/model/announcement.rr#L63-L90):
 
 ```rr from=pilot-model:src/contexts/Messaging/model/announcement.rr#L64
 command(Staff, admin) Publish(heading string, body string, forBases set<Base.Id>?, onlyPush bool?)
@@ -40,7 +40,7 @@ command(Staff, admin) Publish(heading string, body string, forBases set<Base.Id>
 - **`fanout(over: Driver.audience(bases: audience), run: announce(…))`**: after the announcement commits, the engine reads the query page by page and runs `announce` on each driver's record in its own unit of work, through a timer. A driver whose delivery fails does not stop the others, and a crash resumes.
 - **`let r = …`** keeps the run's identifier, so the progress reaches the announcement:
 
-[`announcement.rr`](https://github.com/tycheg/pilot-model/blob/v0.7.4/src/contexts/Messaging/model/announcement.rr#L108-L110):
+[`announcement.rr`](https://github.com/tycheg/pilot-model/blob/v0.7.5/src/contexts/Messaging/model/announcement.rr#L108-L110):
 
 ```rr from=pilot-model:src/contexts/Messaging/model/announcement.rr#L111
 command fanoutProgress(fanoutId Fanout.Id, done int, failed int)

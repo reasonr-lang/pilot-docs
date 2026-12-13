@@ -24,7 +24,7 @@ Business accounts book work rides in the business portal, and the larger ones fr
 - **The version 2026-12-08** is a snapshot in `api/versions/2026-12-08.json`. A travel system names it with `Reasonr-Version: 2026-12-08`.
 - **A renamed parameter keeps its old name** for that version's clients:
 
-[`request.rr`](https://github.com/tycheg/pilot-model/blob/v0.7.4/src/contexts/Booking/model/request.rr#L124-L130):
+[`request.rr`](https://github.com/tycheg/pilot-model/blob/v0.7.5/src/contexts/Booking/model/request.rr#L124-L130):
 
 ```rr from=pilot-model:src/contexts/Booking/model/request.rr#L126
 command(Member) RequestForWork(

@@ -6,7 +6,7 @@ A job is a booked ride as dispatch sees it, and its life is the heart of the sys
 
 ## The machine
 
-[`job.rr`](https://github.com/tycheg/pilot-model/blob/v0.7.4/src/contexts/Dispatch/model/job.rr#L144-L162):
+[`job.rr`](https://github.com/tycheg/pilot-model/blob/v0.7.5/src/contexts/Dispatch/model/job.rr#L144-L162):
 
 ```rr from=pilot-model:src/contexts/Dispatch/model/job.rr#L144
 machine(status, [
@@ -40,7 +40,7 @@ on enter(searching)
 
 Every unit the robot offers a job to is an offer, with its own unit, its own deadline and its own outcome:
 
-[`job.offer.rr`](https://github.com/tycheg/pilot-model/blob/v0.7.4/src/contexts/Dispatch/model/job.offer.rr#L17-L42):
+[`job.offer.rr`](https://github.com/tycheg/pilot-model/blob/v0.7.5/src/contexts/Dispatch/model/job.offer.rr#L17-L42):
 
 ```rr from=pilot-model:src/contexts/Dispatch/model/job.offer.rr#L17
 entity Job.Offer
