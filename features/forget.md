@@ -6,7 +6,7 @@ A rider who deletes their account must be forgotten: their phone and name, the d
 
 The account is deleted at Keycloak, through the module, which forgets `Auth.User` and raises `Auth.User.forgotten`; a deletion made in Keycloak's console arrives as the same event. Each context that holds the rider's personal data reacts:
 
-[`auth.acl.rr`](https://github.com/tycheg/pilot-model/blob/v0.7.5/src/contexts/Riders/acl/auth.acl.rr#L10-L12):
+[`auth.acl.rr`](https://github.com/tycheg/pilot-model/blob/v0.7.6/src/contexts/Riders/acl/auth.acl.rr#L10-L12):
 
 ```rr from=pilot-model:src/contexts/Riders/acl/auth.acl.rr#L10
 ## The person deleted the account: the rider is forgotten
@@ -14,7 +14,7 @@ on Auth.User.forgotten
   [Rider.Id(id)]?.forgetRider()
 ```
 
-[`rider.rr`](https://github.com/tycheg/pilot-model/blob/v0.7.5/src/contexts/Riders/model/rider.rr#L127-L131):
+[`rider.rr`](https://github.com/tycheg/pilot-model/blob/v0.7.6/src/contexts/Riders/model/rider.rr#L127-L131):
 
 ```rr from=pilot-model:src/contexts/Riders/model/rider.rr#L129
 ## The person deleted the account (Auth): the phone is forgotten here,

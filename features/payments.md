@@ -6,7 +6,7 @@ A rider pays a card ride the way taxis do: when the ride is booked, the fare is 
 
 ## Stripe as an external system
 
-[`stripe.rr`](https://github.com/tycheg/pilot-model/blob/v0.7.5/src/contexts/Payments/model/stripe.rr#L11-L26):
+[`stripe.rr`](https://github.com/tycheg/pilot-model/blob/v0.7.6/src/contexts/Payments/model/stripe.rr#L11-L26):
 
 ```rr from=pilot-model:src/contexts/Payments/model/stripe.rr#L11
 external(stripe) Stripe

@@ -6,7 +6,7 @@ The legacy reports were SQL over the live tables: slow, and wrong whenever a tab
 
 ## Counters
 
-[`ride.rr`](https://github.com/tycheg/pilot-model/blob/v0.7.5/src/contexts/Reporting/model/ride.rr#L20-L54):
+[`ride.rr`](https://github.com/tycheg/pilot-model/blob/v0.7.6/src/contexts/Reporting/model/ride.rr#L20-L54):
 
 ```rr from=pilot-model:src/contexts/Reporting/model/ride.rr#L20
 aggregate RideDay
@@ -54,7 +54,7 @@ aggregate RideDay
 
 A row per ride with data of three contexts: the route and the rider from Booking, the driver and the base from Dispatch, the payment from Payments. Reporting keeps a `RideLine` per ride from their events, and the line writes the report's row, **whole**, whenever it changes:
 
-[`rides.rr`](https://github.com/tycheg/pilot-model/blob/v0.7.5/src/contexts/Reporting/model/rides.rr#L142-L163):
+[`rides.rr`](https://github.com/tycheg/pilot-model/blob/v0.7.6/src/contexts/Reporting/model/rides.rr#L142-L163):
 
 ```rr from=pilot-model:src/contexts/Reporting/model/rides.rr#L143
 ## The ride's row of the report, written whole
@@ -81,7 +81,7 @@ command report()
   )
 ```
 
-[`rides.rr`](https://github.com/tycheg/pilot-model/blob/v0.7.5/src/contexts/Reporting/model/rides.rr#L216-L240):
+[`rides.rr`](https://github.com/tycheg/pilot-model/blob/v0.7.6/src/contexts/Reporting/model/rides.rr#L216-L240):
 
 ```rr from=pilot-model:src/contexts/Reporting/model/rides.rr#L217
 projection RideReport
