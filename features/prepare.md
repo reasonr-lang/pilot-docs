@@ -4,7 +4,7 @@
 
 A booking needs data from four other places: the addresses' points (Geo's geocoder), the route's length and time (Geo's router), the fare (Pricing), and for a work ride the member's limit and discount (Corporate). A command reads none of it in its unit of work. It reads it first, in **`prepare`**:
 
-[`request.rr`](https://github.com/tycheg/pilot-model/blob/v0.7.6/src/contexts/Booking/model/request.rr#L124-L179):
+[`request.rr`](https://github.com/tycheg/pilot-model/blob/v0.7.7/src/contexts/Booking/model/request.rr#L124-L179):
 
 ```rr from=pilot-model:src/contexts/Booking/model/request.rr#L126
 command(Member) RequestForWork(
@@ -74,7 +74,7 @@ command(Member) RequestForWork(
 
 `prepare`'s values are read before the unit of work and may be stale by its commit. The guard of the unit of work, a second check that only a race reaches, is tested with **`meanwhile`**: the `when` command runs its `prepare`, the `meanwhile` steps run, then its unit of work runs on what `prepare` read:
 
-[`request.test.rr`](https://github.com/tycheg/pilot-model/blob/v0.7.6/src/contexts/Booking/tests/request.test.rr#L360-L384):
+[`request.test.rr`](https://github.com/tycheg/pilot-model/blob/v0.7.7/src/contexts/Booking/tests/request.test.rr#L360-L384):
 
 ```rr from=pilot-model:src/contexts/Booking/tests/request.test.rr#L360
 test "A promo code archived while a rider books is not used"
