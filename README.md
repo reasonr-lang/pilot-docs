@@ -7,5 +7,6 @@ This documentation is for an engineer who wants to see the language on a real sy
 1. [The domain](domain.md): a taxi company, its people and its rides, briefly.
 2. [The features](features/README.md): the language as the pilot uses it, a page per feature.
 3. [Building and running it](building.md): the four repositories, the releases, the tests and the manual runs.
+4. The instructions for the pilot's people, made from its lessons: each with its steps' screenshots and a voiced video with subtitles, [in English](instructions/README.en.md) and [in German](instructions/README.de.md). `make instructions` makes them again from the model's tests (CI does every week), so they never lag behind the system.
 
 The code shown is the release in the [Makefile](Makefile) (`MODEL`), and `make check` keeps every excerpt true to it.

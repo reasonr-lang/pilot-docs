@@ -9,12 +9,14 @@
 | `Rider` | riders | booking on a map with the fare of each class, the ride followed live, cards, places, notifications |
 | `Business` | members | work rides within a member's limit, the account's members |
 
+Rider and Driver are apps for phones too (`@platforms(web, mobile)`): the same screens the engine serves, drawn on Android and iOS by the mobile runtime and pilot-ui's catalog for phones (the map and the ride sheet, the driver's position reported in the background on a shift); every pilot test runs through them on an emulator and a simulator (`--driver mobile`).
+
 ## An app
 
 [`app.rr`](https://github.com/tycheg/pilot-model/blob/v0.7.6/src/apps/Rider/app.rr#L6-L18):
 
 ```rr from=pilot-model:src/apps/Rider/app.rr#L6
-@title("Fareline") @language(en) @platforms(web)
+@title("Fareline") @language(en) @platforms(web, mobile)
 app(Auth.User, Riders.Rider) Rider
   default(set<Booking.Extra>, MultiSelect)
   Menu

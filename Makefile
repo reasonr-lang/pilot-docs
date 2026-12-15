@@ -5,7 +5,7 @@
 MODEL ?= v0.7.6
 DOCS ?= ../reasonr-docs
 
-.PHONY: check deps
+.PHONY: check deps instructions
 
 check:
 	go run -C $(DOCS) ./cmd/doccheck -reasonrd none -from pilot-model=$(CURDIR)/.deps/pilot-model $(CURDIR)
@@ -13,3 +13,20 @@ check:
 deps:
 	rm -rf .deps/pilot-model
 	git -c advice.detachedHead=false clone -q --depth 1 --branch $(MODEL) https://github.com/tycheg/pilot-model .deps/pilot-model
+
+# The instructions of the pilot's lessons (plan 0045 of reasonr-compiler,
+# T3), in the languages of the apps' texts: each lesson's page with its
+# steps' screenshots and a video with subtitles and a voice-over by Piper.
+# They need the pilot's reasonrd (make -C .deps/pilot-model tools), the
+# pilot's UI build (UI, pilot-ui/web/dist), ffmpeg, Piper (PIPER) and its
+# voices (VOICES: en_US-amy-medium.onnx, de_DE-thorsten-medium.onnx).
+UI ?= $(CURDIR)/../pilot-ui/web/dist
+VOICES ?= $(HOME)/.local/piper
+REASONRD ?= reasonrd
+
+instructions:
+	rm -rf instructions
+	cd .deps/pilot-model && $(REASONRD) test --driver web --ui $(UI) --run '.' --record $(CURDIR)/instructions \
+	  --record-voice $(VOICES)/voices-en_US-amy-medium.onnx src > /dev/null
+	cd .deps/pilot-model && $(REASONRD) test --driver web --ui $(UI) --run '.' --record $(CURDIR)/instructions --record-lang de \
+	  --record-voice $(VOICES)/voices-de_DE-thorsten-medium.onnx src > /dev/null

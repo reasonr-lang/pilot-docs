@@ -1,0 +1,60 @@
+# The instructions made from the pilot's lessons (plan 0045 of
+# reasonr-compiler, T3): every week and on demand, the lessons run through
+# the apps of the model of the pinned version, recorded in English and in
+# German with Piper's voices; a change is proposed as a pull request.
+name: instructions
+
+on:
+  schedule:
+    - cron: "23 3 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  instructions:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with:
+          go-version: "1.27.4"
+          cache: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "26.13.1"
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: ffmpeg, Piper and its voices
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
+          pip install -q piper-tts
+          mkdir -p "$HOME/.local/piper"
+          for v in en/en_US/amy/medium/en_US-amy-medium de/de_DE/thorsten/medium/de_DE-thorsten-medium; do
+            n=$(basename $v)
+            curl -fsSL -o "$HOME/.local/piper/voices-$n.onnx" "https://huggingface.co/rhasspy/piper-voices/resolve/main/$v.onnx"
+            curl -fsSL -o "$HOME/.local/piper/voices-$n.onnx.json" "https://huggingface.co/rhasspy/piper-voices/resolve/main/$v.onnx.json"
+          done
+      - name: the model, the pilot's reasonrd, Chromium, the pilot's UI build
+        run: |
+          make deps
+          make -C .deps/pilot-model tools && echo "$(go env GOPATH)/bin" >> "$GITHUB_PATH"
+          sudo "$(go env GOPATH)/bin/reasonrd" web install --with-deps && "$(go env GOPATH)/bin/reasonrd" web install
+          git clone -q --depth 1 --branch "$(sed -n 's/^MODEL ?= //p' Makefile)" https://github.com/tycheg/pilot-ui "$RUNNER_TEMP/pilot-ui"
+          (cd "$RUNNER_TEMP/pilot-ui/web" && npm ci --no-audit --no-fund && PILOT_MODEL="$GITHUB_WORKSPACE/.deps/pilot-model" npm run build)
+      - name: the instructions
+        run: make instructions UI="$RUNNER_TEMP/pilot-ui/web/dist"
+      - name: a pull request when they changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add -A instructions
+          git diff --cached --quiet && exit 0
+          b="instructions-$(date +%Y%m%d)"
+          git -c user.name="github-actions" -c user.email="github-actions@users.noreply.github.com" commit -q -m "The instructions made again from the lessons"
+          git push -q origin "HEAD:refs/heads/$b"
+          gh pr create --head "$b" --title "The instructions made again from the lessons" --body "The lessons ran through the apps; their pages and videos changed."
