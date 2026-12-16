@@ -90,7 +90,7 @@ event rode(
   lastRideAt = at
 ```
 
-The new parameters have defaults, which the rides before them read. `Driver.Days` is the legacy robot's report of a driver's day; `Utilization` sets the minutes on a job against the minutes on duty ([`driver.rr`](https://github.com/tycheg/pilot-model/blob/v0.7.9/src/contexts/Reporting/model/driver.rr#L217-L232)):
+The new fields have defaults, which the rides before them read. `Driver.Days` is the legacy robot's report of a driver's day; `Utilization` sets the minutes on a job against the minutes on duty ([`driver.rr`](https://github.com/tycheg/pilot-model/blob/v0.7.9/src/contexts/Reporting/model/driver.rr#L217-L232)):
 
 ```rr from=pilot-model:src/contexts/Reporting/model/driver.rr#L217
 ## The drivers' utilization in a period (the last week by default): the
