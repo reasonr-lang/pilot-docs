@@ -6,7 +6,7 @@ Dispatch needs two things the language does not have: which hexagonal cell of th
 
 ## A unit reports its position
 
-[`unit.rr`](https://github.com/tycheg/pilot-model/blob/v0.7.7/src/contexts/Dispatch/model/unit.rr#L189-L197):
+[`unit.rr`](https://github.com/tycheg/pilot-model/blob/v0.7.8/src/contexts/Dispatch/model/unit.rr#L189-L197):
 
 ```rr from=pilot-model:src/contexts/Dispatch/model/unit.rr#L192
 command(self) Locate(atLat float, atLon float)
@@ -26,7 +26,7 @@ command(self) Locate(atLat float, atLon float)
 
 ## The job hears where its car is
 
-[`job.rr`](https://github.com/tycheg/pilot-model/blob/v0.7.7/src/contexts/Dispatch/model/job.rr#L417-L430):
+[`job.rr`](https://github.com/tycheg/pilot-model/blob/v0.7.8/src/contexts/Dispatch/model/job.rr#L417-L430):
 
 ```rr from=pilot-model:src/contexts/Dispatch/model/job.rr#L424
 command unitAt(atLat float, atLon float)

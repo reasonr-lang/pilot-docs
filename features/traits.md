@@ -4,7 +4,7 @@
 
 Reference data is never deleted in Fareline: old rides keep pointing at a class, old calls at a line. It is **archived**: kept, but no longer offered for new records. The same commands, events and errors appear in every context that has reference data, so they are a project trait:
 
-[`archivable.rr`](https://github.com/tycheg/pilot-model/blob/v0.7.7/src/traits/archivable.rr#L5-L39):
+[`archivable.rr`](https://github.com/tycheg/pilot-model/blob/v0.7.8/src/traits/archivable.rr#L5-L39):
 
 ```rr from=pilot-model:src/traits/archivable.rr#L5
 trait Archivable<Who>
