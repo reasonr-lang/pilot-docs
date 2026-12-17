@@ -12,8 +12,8 @@ The legacy reports were SQL over the live tables: slow, and wrong whenever a tab
 ## The rides by day and class between two days in the user's zone, the
 ## last day first (the last 30 days by default): booked, completed,
 ## cancelled and the revenue of the completed ones
-@mcp("The rides by day and class between two days in the user's zone, the last day first (the last 30 days by default)")
 @was(RideDay.Days)
+@mcp("The rides by day and class between two days in the user's zone, the last day first (the last 30 days by default)")
 query(Staff, admin) Days(period Period?, pageReq PageRequest, z zone = callerZone) page<RideDayRow>
   let p = period ?? Period(from: now.dateIn(z).addDays(-30), to: now.dateIn(z))
   return [RideLine.events]
@@ -39,7 +39,7 @@ query(Staff, admin) Days(period Period?, pageReq PageRequest, z zone = callerZon
 
 ## The booking funnel
 
-[`rides.rr`](https://github.com/tycheg/pilot-model/blob/v0.7.9/src/contexts/Reporting/model/rides.rr#L251-L261):
+[`rides.rr`](https://github.com/tycheg/pilot-model/blob/v0.7.9/src/contexts/Reporting/model/rides.rr#L251-L265):
 
 ```rr from=pilot-model:src/contexts/Reporting/model/rides.rr#L251
 ## The booking funnel of a period: the rides booked, given a driver and
@@ -48,7 +48,11 @@ query(Staff, admin) Days(period Period?, pageReq PageRequest, z zone = callerZon
 query(Staff, admin) Funnel(period Period?, z zone = callerZone) list<StageRow>
   let p = period ?? Period(from: now.dateIn(z).addDays(-30), to: now.dateIn(z))
   return [RideLine.events]
-    .where(committedAt >= p.from.at(time"00:00", z) && committedAt < p.to.addDays(1).at(time"00:00", z) && event in ["booked", "assigned", "completed"])
+    .where(committedAt >= p.from.at(time"00:00", z) && committedAt < p.to.addDays(1).at(time"00:00", z) && event in [
+      "booked",
+      "assigned",
+      "completed",
+    ])
     .group(stage: event)
     .sort(desc(countDistinct(id)))
     .limit(10)
@@ -90,16 +94,19 @@ event rode(
   lastRideAt = at
 ```
 
-The new fields have defaults, which the rides before them read. `Driver.Days` is the legacy robot's report of a driver's day; `Utilization` sets the minutes on a job against the minutes on duty ([`driver.rr`](https://github.com/tycheg/pilot-model/blob/v0.7.9/src/contexts/Reporting/model/driver.rr#L217-L232)):
+The new fields have defaults, which the rides before them read. `Driver.Days` is the legacy robot's report of a driver's day; `Utilization` sets the minutes on a job against the minutes on duty ([`driver.rr`](https://github.com/tycheg/pilot-model/blob/v0.7.9/src/contexts/Reporting/model/driver.rr#L221-L239)):
 
-```rr from=pilot-model:src/contexts/Reporting/model/driver.rr#L217
+```rr from=pilot-model:src/contexts/Reporting/model/driver.rr#L221
 ## The drivers' utilization in a period (the last week by default): the
 ## minutes on a job over the minutes on duty, by driver
 @mcp("The drivers' utilization in a period: the minutes on a job over the minutes on duty, by driver")
 query(Staff, admin) Utilization(period Period?, pageReq PageRequest, z zone = callerZone) page<UtilizationRow>
   let p = period ?? Period(from: now.dateIn(z).addDays(-6), to: now.dateIn(z))
   return [Driver.events]
-    .where(at != none && at >= p.from.at(time"00:00", z) && at < p.to.addDays(1).at(time"00:00", z) && event in ["freed", "dispatched"])
+    .where(at != none && at >= p.from.at(time"00:00", z) && at < p.to.addDays(1).at(time"00:00", z) && event in [
+      "freed",
+      "dispatched",
+    ])
     .group(callSign: sign ?? "", driverName: named ?? "")
     .sort(callSign)
     .page(pageReq)
@@ -142,9 +149,9 @@ command report()
   )
 ```
 
-[`rides.rr`](https://github.com/tycheg/pilot-model/blob/v0.7.9/src/contexts/Reporting/model/rides.rr#L285-L309):
+[`rides.rr`](https://github.com/tycheg/pilot-model/blob/v0.7.9/src/contexts/Reporting/model/rides.rr#L289-L313):
 
-```rr from=pilot-model:src/contexts/Reporting/model/rides.rr#L286
+```rr from=pilot-model:src/contexts/Reporting/model/rides.rr#L290
 projection RideReport
   id RideLine.Id
   bookedAt timestamp
