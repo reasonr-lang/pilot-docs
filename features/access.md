@@ -6,7 +6,7 @@ A taxi company's staff are not one role: an operator books rides, a dispatcher m
 
 ## Configurable roles
 
-[`employee.rr`](https://github.com/tycheg/pilot-model/blob/v0.7.8/src/contexts/Organization/model/employee.rr#L28-L37):
+[`employee.rr`](https://github.com/tycheg/pilot-model/blob/v0.7.9/src/contexts/Organization/model/employee.rr#L28-L37):
 
 ```rr from=pilot-model:src/contexts/Organization/model/employee.rr#L28
 @configurable
@@ -25,7 +25,7 @@ The roles are `aggregate Role(std.Role<admin>)`: the standard trait gives a role
 
 ## Scopes by base
 
-[`scopes.rr`](https://github.com/tycheg/pilot-model/blob/v0.7.8/src/contexts/Drivers/model/scopes.rr#L6-L12):
+[`scopes.rr`](https://github.com/tycheg/pilot-model/blob/v0.7.9/src/contexts/Drivers/model/scopes.rr#L6-L12):
 
 ```rr from=pilot-model:src/contexts/Drivers/model/scopes.rr#L6
 scope AllDrivers(me Staff) Driver
