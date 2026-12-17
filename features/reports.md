@@ -181,4 +181,4 @@ A report over the events is a scan, which the analytics store is made for: Postg
 
 ## The tests
 
-"Rides booked, completed and cancelled are counted by day and class", "Each day has its own rows", "A day is the user's: a ride booked at 3:30 in UTC is the evening before in Chicago", and the drivers: "A driver's day: rides by payment, fares, the commission and the earnings", "A work pass counts on the driver's day", "Minutes on duty count when the driver goes off duty", "Utilization: the minutes on a job and on duty".
+"Rides booked, completed and cancelled are counted by day and class", "Each day has its own rows", "A day is the user's: the same ride is on another day in Kiritimati than in Pago Pago", and the drivers: "A driver's day: rides by payment, fares, the commission and the earnings", "A work pass counts on the driver's day", "Minutes on duty count when the driver goes off duty", "Utilization: the minutes on a job and on duty".
