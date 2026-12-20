@@ -4,7 +4,7 @@
 
 A booking needs data from four other places: the addresses' points (Geo's geocoder), the route's length and time (Geo's router), the fare (Pricing), and for a work ride the member's limit and discount (Corporate). A command reads none of it in its unit of work. It reads it first, in **`prepare`**:
 
-[`request.rr`](https://github.com/tycheg/pilot-model/blob/v0.7.10/src/contexts/Booking/model/request.rr#L124-L179):
+[`request.rr`](https://github.com/tycheg/pilot-model/blob/v0.7.11/src/contexts/Booking/model/request.rr#L126-L181):
 
 ```rr from=pilot-model:src/contexts/Booking/model/request.rr#L126
 command(Member) RequestForWork(
@@ -13,7 +13,7 @@ command(Member) RequestForWork(
   vehicleClass string,
   rideExtras set<Extra>?,
   pickupTime timestamp?,
-  @was(note) noteForDriver string?,
+  @freetext @was(note) noteForDriver string?,
 )
   prepare
     let from list<Place> = places(text: pickupAddress)

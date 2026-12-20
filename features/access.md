@@ -6,13 +6,13 @@ A taxi company's staff are not one role: an operator books rides, a dispatcher m
 
 ## Configurable roles
 
-[`employee.rr`](https://github.com/tycheg/pilot-model/blob/v0.7.10/src/contexts/Organization/model/employee.rr#L28-L37):
+[`employee.rr`](https://github.com/tycheg/pilot-model/blob/v0.7.11/src/contexts/Organization/model/employee.rr#L28-L37):
 
 ```rr from=pilot-model:src/contexts/Organization/model/employee.rr#L28
 @configurable
 actor Employee
   id uuid
-  name string
+  @sensitive name string?
   @sensitive email string?
   @sensitive phone string?
   base Base.Id?
