@@ -1,6 +1,6 @@
 # Apps and primitives
 
-**Where:** `src/apps/` (the four apps), the screens in each context's `screens/`, the pilot's own primitives in `primitives/` folders, and their implementations in [pilot-ui](https://github.com/tycheg/pilot-ui).
+**Where:** `src/apps/` (the five apps), the screens in each context's `screens/`, the pilot's own primitives in `primitives/` folders, and their implementations in [pilot-ui](https://github.com/tycheg/pilot-ui).
 
 | App | Who | What |
 |---|---|---|
@@ -8,6 +8,7 @@
 | `Driver` | drivers | the profile and documents, going on duty, offers, the current job step by step, earnings, the balance and top-ups, messages, SOS |
 | `Rider` | riders | booking on a map with the fare of each class, the ride followed live, cards, places, notifications |
 | `Business` | members | work rides within a member's limit, the account's members |
+| `Partner` | partners who own vehicles | claiming their owner with the office's code, then their vehicles: the owner is the user by the field `account` (`actor Owner = Auth.User by account`), so the screens read it by its own queries |
 
 Rider and Driver are apps for phones too (`@platforms(web, mobile)`): the same screens the engine serves, drawn on Android and iOS by the mobile runtime and pilot-ui's catalog for phones (the map and the ride sheet, the driver's position reported in the background on a shift); every pilot test runs through them on an emulator and a simulator (`--driver mobile`).
 
@@ -47,11 +48,11 @@ primitive RideMap(live bool = false)
 
 - **A context's own primitive** names its types (`binds(Trip)`), so its implementation gets Booking's `Trip` as typed props from `reasonr build --ui-types`.
 - **Until it is implemented** the automatic interface draws a card in its place, so the model's tests and screens never wait for the UI.
-- Shared ones (`Money`, `PointInput`, `PushToken`) live in `src/primitives/`; Payments has its `CardForm` for Stripe, Telephony its `Softphone`.
+- Shared ones (`Money`, `PointInput`, `DevicePushToken`) live in `src/primitives/`; Payments has its `CardForm` for Stripe, Telephony its `Softphone`.
 
 ## Two design systems
 
-pilot-ui has two catalogs: `antd` for the Office, Driver and Business apps, and `theya` for the Rider app, another design system with its own shell and sign-in screen. The model does not know: an app's catalog is the UI build's setting.
+pilot-ui has two catalogs: `antd` for the Office, Driver, Business and Partner apps, and `theya` for the Rider app, another design system with its own shell and sign-in screen. The model does not know: an app's catalog is the UI build's setting.
 
 ## German
 
