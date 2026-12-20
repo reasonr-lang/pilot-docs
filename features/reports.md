@@ -39,9 +39,9 @@ query(Staff, admin) Days(period Period?, pageReq PageRequest, z zone = callerZon
 
 ## The booking funnel
 
-[`rides.rr`](https://github.com/tycheg/pilot-model/blob/v0.7.9/src/contexts/Reporting/model/rides.rr#L251-L265):
+[`rides.rr`](https://github.com/tycheg/pilot-model/blob/v0.7.11/src/contexts/Reporting/model/rides.rr#L252-L266):
 
-```rr from=pilot-model:src/contexts/Reporting/model/rides.rr#L251
+```rr from=pilot-model:src/contexts/Reporting/model/rides.rr#L252
 ## The booking funnel of a period: the rides booked, given a driver and
 ## completed (the last 30 days by default)
 @mcp("The booking funnel of a period: the rides booked, given a driver and completed (the last 30 days by default)")
@@ -149,9 +149,9 @@ command report()
   )
 ```
 
-[`rides.rr`](https://github.com/tycheg/pilot-model/blob/v0.7.9/src/contexts/Reporting/model/rides.rr#L289-L313):
+[`rides.rr`](https://github.com/tycheg/pilot-model/blob/v0.7.11/src/contexts/Reporting/model/rides.rr#L290-L314):
 
-```rr from=pilot-model:src/contexts/Reporting/model/rides.rr#L290
+```rr from=pilot-model:src/contexts/Reporting/model/rides.rr#L291
 projection RideReport
   id RideLine.Id
   bookedAt timestamp
