@@ -25,7 +25,7 @@ The roles are `aggregate Role(std.Role<admin>)`: the standard trait gives a role
 
 ## Scopes by base
 
-[`scopes.rr`](https://github.com/tycheg/pilot-model/blob/v0.7.10/src/contexts/Drivers/model/scopes.rr#L6-L12):
+[`scopes.rr`](https://github.com/tycheg/pilot-model/blob/v0.7.11/src/contexts/Drivers/model/scopes.rr#L6-L12):
 
 ```rr from=pilot-model:src/contexts/Drivers/model/scopes.rr#L6
 scope AllDrivers(me Staff) Driver
