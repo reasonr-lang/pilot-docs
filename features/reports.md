@@ -6,7 +6,7 @@ The legacy reports were SQL over the live tables: slow, and wrong whenever a tab
 
 ## Rides by day and class
 
-[`rides.rr`](https://github.com/tycheg/pilot-model/blob/v0.7.9/src/contexts/Reporting/model/rides.rr#L214-L234):
+[`rides.rr`](https://github.com/tycheg/pilot-model/blob/v0.7.10/src/contexts/Reporting/model/rides.rr#L214-L234):
 
 ```rr from=pilot-model:src/contexts/Reporting/model/rides.rr#L214
 ## The rides by day and class between two days in the user's zone, the
@@ -63,7 +63,7 @@ query(Staff, admin) Funnel(period Period?, z zone = callerZone) list<StageRow>
 
 ## The dashboard: a rollup
 
-[`ride.rr`](https://github.com/tycheg/pilot-model/blob/v0.7.9/src/contexts/Reporting/model/ride.rr#L25-L30):
+[`ride.rr`](https://github.com/tycheg/pilot-model/blob/v0.7.10/src/contexts/Reporting/model/ride.rr#L25-L30):
 
 ```rr from=pilot-model:src/contexts/Reporting/model/ride.rr#L25
 ## The completed rides of a day in Central Texas by class, summed as they
@@ -78,7 +78,7 @@ The rollup's groups are kept as rides complete: `RideLine.Recent` reads the last
 
 ## The drivers
 
-A driver's events carry what the reports read: the fare, how it was paid, the call sign, the name and the base. [`driver.rr`](https://github.com/tycheg/pilot-model/blob/v0.7.9/src/contexts/Reporting/model/driver.rr#L101-L111):
+A driver's events carry what the reports read: the fare, how it was paid, the call sign, the name and the base. [`driver.rr`](https://github.com/tycheg/pilot-model/blob/v0.7.10/src/contexts/Reporting/model/driver.rr#L101-L111):
 
 ```rr from=pilot-model:src/contexts/Reporting/model/driver.rr#L101
 event rode(
@@ -94,7 +94,7 @@ event rode(
   lastRideAt = at
 ```
 
-The new fields have defaults, which the rides before them read. `Driver.Days` is the legacy robot's report of a driver's day; `Utilization` sets the minutes on a job against the minutes on duty ([`driver.rr`](https://github.com/tycheg/pilot-model/blob/v0.7.9/src/contexts/Reporting/model/driver.rr#L221-L239)):
+The new fields have defaults, which the rides before them read. `Driver.Days` is the legacy robot's report of a driver's day; `Utilization` sets the minutes on a job against the minutes on duty ([`driver.rr`](https://github.com/tycheg/pilot-model/blob/v0.7.10/src/contexts/Reporting/model/driver.rr#L221-L239)):
 
 ```rr from=pilot-model:src/contexts/Reporting/model/driver.rr#L221
 ## The drivers' utilization in a period (the last week by default): the
@@ -122,7 +122,7 @@ query(Staff, admin) Utilization(period Period?, pageReq PageRequest, z zone = ca
 
 A row per ride with data of three contexts: the route and the rider from Booking, the driver and the base from Dispatch, the payment from Payments. Reporting keeps a `RideLine` per ride from their events, and the line writes the report's row, **whole**, whenever it changes:
 
-[`rides.rr`](https://github.com/tycheg/pilot-model/blob/v0.7.9/src/contexts/Reporting/model/rides.rr#L143-L164):
+[`rides.rr`](https://github.com/tycheg/pilot-model/blob/v0.7.10/src/contexts/Reporting/model/rides.rr#L143-L164):
 
 ```rr from=pilot-model:src/contexts/Reporting/model/rides.rr#L144
 ## The ride's row of the report, written whole

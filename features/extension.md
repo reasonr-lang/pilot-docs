@@ -4,7 +4,7 @@
 
 Every company runs on the same model, but some have rules of their own. Lone Star Cabs prices long rides differently and takes no cash for an expensive one. Instead of a fork or a setting for each such wish, it is an **extension**, compiled and tested with the base:
 
-[`rates.rr`](https://github.com/tycheg/pilot-model/blob/v0.7.9/src/extensions/lonestar/contexts/Pricing/model/rates.rr#L5-L18):
+[`rates.rr`](https://github.com/tycheg/pilot-model/blob/v0.7.10/src/extensions/lonestar/contexts/Pricing/model/rates.rr#L5-L18):
 
 ```rr from=pilot-model:src/extensions/lonestar/contexts/Pricing/model/rates.rr#L5
 extend RateCard
@@ -23,7 +23,7 @@ extend RateCard
     return max(round(baseRate + perMileRate * near + perMileRate / 2 * far + perMinuteRate * minutes, 2), minimumRate)
 ```
 
-[`ride.rr`](https://github.com/tycheg/pilot-model/blob/v0.7.9/src/extensions/lonestar/contexts/Booking/model/ride.rr#L5-L12):
+[`ride.rr`](https://github.com/tycheg/pilot-model/blob/v0.7.10/src/extensions/lonestar/contexts/Booking/model/ride.rr#L5-L12):
 
 ```rr from=pilot-model:src/extensions/lonestar/contexts/Booking/model/ride.rr#L5
 extend Ride
