@@ -4,7 +4,7 @@
 
 The robot decides which unit gets a job: the free units of the class around the pickup, with a fresh position, by the time to the pickup over the roads, not too far, in time for their next ride ahead, then the one free longest. That is an algorithm over roads and times, not a business rule, so it lives outside the model:
 
-[`matching.rr`](https://github.com/tycheg/pilot-model/blob/v0.7.11/src/contexts/Dispatch/model/matching.rr#L10-L20):
+[`matching.rr`](https://github.com/reasonr-lang/pilot-model/blob/v0.7.11/src/contexts/Dispatch/model/matching.rr#L10-L20):
 
 ```rr from=pilot-model:src/contexts/Dispatch/model/matching.rr#L10
 external(matching) Matching
@@ -23,7 +23,7 @@ external(matching) Matching
 - **Requests, not calls.** A job sends `findDriver` after its unit of work commits and waits for nothing; the robot answers with `Job.DriverFound(unitId)` or `NoDriverFound`, public commands of the role `matching`. The job's `searching` timeout asks again every minute if no answer comes.
 - **The robot reads the model through queries**, with the role `matching`, the way any client does:
 
-[`unit.rr`](https://github.com/tycheg/pilot-model/blob/v0.7.11/src/contexts/Dispatch/model/unit.rr#L400-L405):
+[`unit.rr`](https://github.com/reasonr-lang/pilot-model/blob/v0.7.11/src/contexts/Dispatch/model/unit.rr#L400-L405):
 
 ```rr from=pilot-model:src/contexts/Dispatch/model/unit.rr#L400
 query(matching) Candidates(around H3.Cell, rings int, inClass string) list<Candidate>

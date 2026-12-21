@@ -12,7 +12,7 @@ check:
 
 deps:
 	rm -rf .deps/pilot-model
-	git -c advice.detachedHead=false clone -q --depth 1 --branch $(MODEL) https://github.com/tycheg/pilot-model .deps/pilot-model
+	git -c advice.detachedHead=false clone -q --depth 1 --branch $(MODEL) https://github.com/reasonr-lang/pilot-model .deps/pilot-model
 
 # The instructions of the pilot's lessons (plan 0045 of reasonr-compiler,
 # T3), in the languages of the apps' texts: each lesson's page with its

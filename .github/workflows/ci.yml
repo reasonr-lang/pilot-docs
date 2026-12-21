@@ -15,7 +15,7 @@ jobs:
       - uses: actions/checkout@v7
       - uses: actions/checkout@v7
         with:
-          repository: tycheg/reasonr-docs
+          repository: reasonr-lang/reasonr-docs
           path: .deps/reasonr-docs
       - uses: actions/setup-go@v7
         with:

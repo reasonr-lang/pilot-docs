@@ -4,10 +4,10 @@ Fareline is four repositories, split by who works on them, as a real team would 
 
 | Repository | Who | What |
 |---|---|---|
-| [pilot-model](https://github.com/tycheg/pilot-model) | product engineers | the model, its tests, demos and load tests |
-| [pilot-integrations](https://github.com/tycheg/pilot-integrations) | integration developers | `fareline-integrations`: the map (Photon, OSRM), Stripe, the PBX (FreeSWITCH), the dispatch robot |
-| [pilot-ui](https://github.com/tycheg/pilot-ui) | UI developers | the pilot's primitives in two catalogs, `antd` and `theya` |
-| [pilot-platform](https://github.com/tycheg/pilot-platform) | engine developers | the engine built with its adapters and pilot-geo, the image, the configurations, the deployment |
+| [pilot-model](https://github.com/reasonr-lang/pilot-model) | product engineers | the model, its tests, demos and load tests |
+| [pilot-integrations](https://github.com/reasonr-lang/pilot-integrations) | integration developers | `fareline-integrations`: the map (Photon, OSRM), Stripe, the PBX (FreeSWITCH), the dispatch robot |
+| [pilot-ui](https://github.com/reasonr-lang/pilot-ui) | UI developers | the pilot's primitives in two catalogs, `antd` and `theya` |
+| [pilot-platform](https://github.com/reasonr-lang/pilot-platform) | engine developers | the engine built with its adapters and pilot-geo, the image, the configurations, the deployment |
 
 The other parts read the model by version (`MODEL` in their Makefiles) and never edit it; the model names the platform's image in `reasonr.yaml` and runs its tests in it.
 
