@@ -2,7 +2,7 @@
 # checker (reasonr-docs, at DOCS): the links, the pages nothing links to,
 # and every excerpt of the model (from=pilot-model:…) against pilot-model at
 # MODEL, which make deps checks out into .deps/pilot-model.
-MODEL ?= v0.7.11
+MODEL ?= v0.8.0
 DOCS ?= ../reasonr-docs
 
 .PHONY: check deps instructions

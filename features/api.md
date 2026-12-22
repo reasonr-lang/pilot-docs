@@ -24,7 +24,7 @@ Business accounts book work rides in the business portal, and the larger ones fr
 - **The version 2026-12-08** is a snapshot in `api/versions/2026-12-08.json`. A travel system names it with `Reasonr-Version: 2026-12-08`.
 - **A renamed parameter keeps its old name** for that version's clients:
 
-[`request.rr`](https://github.com/reasonr-lang/pilot-model/blob/v0.7.11/src/contexts/Booking/model/request.rr#L126-L132):
+[`request.rr`](https://github.com/reasonr-lang/pilot-model/blob/v0.8.0/src/contexts/Booking/model/request.rr#L126-L132):
 
 ```rr from=pilot-model:src/contexts/Booking/model/request.rr#L126
 command(Member) RequestForWork(
