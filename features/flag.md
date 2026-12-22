@@ -4,9 +4,9 @@
 
 Drivers tap "Arrive" at the pickup. With the car's position known, the job can arrive by itself within a hundred meters. But a GPS that drifts could mark a job arrived early and start the rider's waiting fee, so the change ships switched off and rolls out to one company first.
 
-[`job.rr`](https://github.com/tycheg/pilot-model/blob/v0.7.11/src/contexts/Dispatch/model/job.rr#L87-L90):
+[`job.rr`](https://github.com/reasonr-lang/pilot-model/blob/v0.7.11/src/contexts/Dispatch/model/job.rr#L83-L86):
 
-```rr from=pilot-model:src/contexts/Dispatch/model/job.rr#L87
+```rr from=pilot-model:src/contexts/Dispatch/model/job.rr#L83
 ## The job arrives by itself when its unit is within 100 meters of the
 ## pickup, so the driver need not tap Arrive (Arrive stays for poor GPS).
 ## Rolled out to the tenant lonestar first, then to everyone
@@ -15,9 +15,9 @@ feature autoArrival(since: date"2026-12-08")
 
 In `Job.unitAt` (see [geometry](geometry.md)), one condition reads it:
 
-[`job.rr`](https://github.com/tycheg/pilot-model/blob/v0.7.11/src/contexts/Dispatch/model/job.rr#L421-L423):
+[`job.rr`](https://github.com/reasonr-lang/pilot-model/blob/v0.7.11/src/contexts/Dispatch/model/job.rr#L424-L426):
 
-```rr from=pilot-model:src/contexts/Dispatch/model/job.rr#L428
+```rr from=pilot-model:src/contexts/Dispatch/model/job.rr#L424
 if autoArrival
   if status == JobStatus.confirmed && toPickup <= 0.1
     arrived()

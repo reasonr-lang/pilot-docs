@@ -44,7 +44,7 @@ jobs:
           make deps
           make -C .deps/pilot-model tools && echo "$(go env GOPATH)/bin" >> "$GITHUB_PATH"
           sudo "$(go env GOPATH)/bin/reasonrd" web install --with-deps && "$(go env GOPATH)/bin/reasonrd" web install
-          git clone -q --depth 1 --branch "$(sed -n 's/^MODEL ?= //p' Makefile)" https://github.com/tycheg/pilot-ui "$RUNNER_TEMP/pilot-ui"
+          git clone -q --depth 1 --branch "$(sed -n 's/^MODEL ?= //p' Makefile)" https://github.com/reasonr-lang/pilot-ui "$RUNNER_TEMP/pilot-ui"
           (cd "$RUNNER_TEMP/pilot-ui/web" && npm ci --no-audit --no-fund && PILOT_MODEL="$GITHUB_WORKSPACE/.deps/pilot-model" npm run build)
       - name: the instructions
         run: make instructions UI="$RUNNER_TEMP/pilot-ui/web/dist"

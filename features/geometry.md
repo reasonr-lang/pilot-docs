@@ -1,12 +1,12 @@
 # Geometry
 
-**Where:** the native modules `H3` and `Earth` of [pilot-geo](https://github.com/tycheg/pilot-geo), used by Dispatch.
+**Where:** the native modules `H3` and `Earth` of [pilot-geo](https://github.com/reasonr-lang/pilot-geo), used by Dispatch.
 
 Dispatch needs two things the language does not have: which hexagonal cell of the H3 grid a point is in, to find units near a pickup through an index, and the distance and bearing between two points on the Earth. Both are pure functions, so they are a native module: declared in ReasonR, their bodies in Go, linked into the pilot's engine.
 
 ## A unit reports its position
 
-[`unit.rr`](https://github.com/tycheg/pilot-model/blob/v0.7.11/src/contexts/Dispatch/model/unit.rr#L189-L197):
+[`unit.rr`](https://github.com/reasonr-lang/pilot-model/blob/v0.7.11/src/contexts/Dispatch/model/unit.rr#L192-L200):
 
 ```rr from=pilot-model:src/contexts/Dispatch/model/unit.rr#L192
 command(self) Locate(atLat float, atLon float)
@@ -26,9 +26,9 @@ command(self) Locate(atLat float, atLon float)
 
 ## The job hears where its car is
 
-[`job.rr`](https://github.com/tycheg/pilot-model/blob/v0.7.11/src/contexts/Dispatch/model/job.rr#L417-L430):
+[`job.rr`](https://github.com/reasonr-lang/pilot-model/blob/v0.7.11/src/contexts/Dispatch/model/job.rr#L420-L433):
 
-```rr from=pilot-model:src/contexts/Dispatch/model/job.rr#L424
+```rr from=pilot-model:src/contexts/Dispatch/model/job.rr#L420
 command unitAt(atLat float, atLon float)
   let toPickup = Earth.distanceKm(lat1: atLat, lon1: atLon, lat2: pickupLat, lon2: pickupLon)
   if status == JobStatus.confirmed && !approached && toPickup <= 1.0
