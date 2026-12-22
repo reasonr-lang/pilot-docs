@@ -6,9 +6,9 @@ A job is a booked ride as dispatch sees it, and its life is the heart of the sys
 
 ## The machine
 
-[`job.rr`](https://github.com/reasonr-lang/pilot-model/blob/v0.7.11/src/contexts/Dispatch/model/job.rr#L144-L162):
+[`job.rr`](https://github.com/reasonr-lang/pilot-model/blob/v0.7.11/src/contexts/Dispatch/model/job.rr#L140-L158):
 
-```rr from=pilot-model:src/contexts/Dispatch/model/job.rr#L144
+```rr from=pilot-model:src/contexts/Dispatch/model/job.rr#L140
 machine(status, [
   scheduled: [searching, assigned, cancelled],
   searching: [offered, assigned, cancelled],

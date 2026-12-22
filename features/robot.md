@@ -23,9 +23,9 @@ external(matching) Matching
 - **Requests, not calls.** A job sends `findDriver` after its unit of work commits and waits for nothing; the robot answers with `Job.DriverFound(unitId)` or `NoDriverFound`, public commands of the role `matching`. The job's `searching` timeout asks again every minute if no answer comes.
 - **The robot reads the model through queries**, with the role `matching`, the way any client does:
 
-[`unit.rr`](https://github.com/reasonr-lang/pilot-model/blob/v0.7.11/src/contexts/Dispatch/model/unit.rr#L400-L405):
+[`unit.rr`](https://github.com/reasonr-lang/pilot-model/blob/v0.7.11/src/contexts/Dispatch/model/unit.rr#L402-L407):
 
-```rr from=pilot-model:src/contexts/Dispatch/model/unit.rr#L400
+```rr from=pilot-model:src/contexts/Dispatch/model/unit.rr#L402
 query(matching) Candidates(around H3.Cell, rings int, inClass string) list<Candidate>
   let near = H3.ring(origin: around, k: min(rings, 20))
   return [Unit]
