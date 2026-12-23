@@ -6,7 +6,7 @@ A call comes to one of the company's lines. The IVR knows the caller by the phon
 
 ## The call as a machine
 
-[`call.rr`](https://github.com/reasonr-lang/pilot-model/blob/v0.8.0/src/contexts/Telephony/model/call.rr#L95-L112):
+[`call.rr`](https://github.com/reasonr-lang/pilot-model/blob/v0.8.1/src/contexts/Telephony/model/call.rr#L95-L112):
 
 ```rr from=pilot-model:src/contexts/Telephony/model/call.rr#L95
 machine(status, [
@@ -35,7 +35,7 @@ timeout(ending, after: 2s, run: finish())
 
 ## The PBX as an external system
 
-[`pbx.rr`](https://github.com/reasonr-lang/pilot-model/blob/v0.8.0/src/contexts/Telephony/model/pbx.rr#L11-L19):
+[`pbx.rr`](https://github.com/reasonr-lang/pilot-model/blob/v0.8.1/src/contexts/Telephony/model/pbx.rr#L11-L19):
 
 ```rr from=pilot-model:src/contexts/Telephony/model/pbx.rr#L11
 external(pbx) Pbx
