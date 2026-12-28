@@ -23,9 +23,13 @@ deps:
 UI ?= $(CURDIR)/../pilot-ui/web/dist
 VOICES ?= $(HOME)/.local/piper
 REASONRD ?= reasonrd
+REASONR ?= reasonr
 
+# The model's modules (pilot-geo, reasonr-auth) first: a fresh clone has
+# none, and the tests do not download them.
 instructions:
 	rm -rf instructions
+	cd .deps/pilot-model && $(REASONR) mod download
 	cd .deps/pilot-model && $(REASONRD) test --driver web --ui $(UI) --run '.' --record $(CURDIR)/instructions \
 	  --record-voice $(VOICES)/voices-en_US-amy-medium.onnx src > /dev/null
 	cd .deps/pilot-model && $(REASONRD) test --driver web --ui $(UI) --run '.' --record $(CURDIR)/instructions --record-lang de \
