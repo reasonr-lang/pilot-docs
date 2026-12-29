@@ -1,7 +1,8 @@
 # The instructions made from the pilot's lessons (plan 0045 of
 # reasonr-compiler, T3): every week and on demand, the lessons run through
 # the apps of the model of the pinned version, recorded in English and in
-# German with Piper's voices; a change is proposed as a pull request.
+# German with Piper's voices; a change is pushed to a branch of its own,
+# and the run's summary links it for a pull request opened by hand.
 name: instructions
 
 on:
@@ -11,7 +12,6 @@ on:
 
 permissions:
   contents: write
-  pull-requests: write
 
 jobs:
   instructions:
@@ -48,13 +48,13 @@ jobs:
           (cd "$RUNNER_TEMP/pilot-ui/web" && npm ci --no-audit --no-fund && PILOT_MODEL="$GITHUB_WORKSPACE/.deps/pilot-model" npm run build)
       - name: the instructions
         run: make instructions UI="$RUNNER_TEMP/pilot-ui/web/dist"
-      - name: a pull request when they changed
-        env:
-          GH_TOKEN: ${{ github.token }}
+      - name: a branch when they changed
         run: |
           git add -A instructions
           git diff --cached --quiet && exit 0
           b="instructions-$(date +%Y%m%d)"
           git -c user.name="github-actions" -c user.email="github-actions@users.noreply.github.com" commit -q -m "The instructions made again from the lessons"
           git push -q origin "HEAD:refs/heads/$b"
-          gh pr create --head "$b" --title "The instructions made again from the lessons" --body "The lessons ran through the apps; their pages and videos changed."
+          u="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/compare/main...$b?expand=1"
+          echo "The instructions changed: $u"
+          echo "The instructions changed: [$b]($u)" >> "$GITHUB_STEP_SUMMARY"
